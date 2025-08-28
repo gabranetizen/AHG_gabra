@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>أبو عامر للنقل</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <h1> أبو عامر للنقل البري – حجز الرحلات داخل السودان</h1>
+  </div>
+  <form id="bookingForm" class="form-box">
+    <label class="r"> المكان:</label>
+    <select id="from"></select>
+    <label class="r">الوجهة:</label>
+    <select id="to"></select>
+     <label class="r">تاريخ الحجز: (زهاب)</label>
+      <input type="date"  id="customDate">
+      <label class="y">تاريخ الحجز: (عودة)</label>
+      <p class="y">اذا كان الحجز زهاب و عوده</p>
+      <input type="date"  id="customDate">
+    <label>عدد الركاب:</label>
+    <input type="number" id="passengers" min="1" value="1" />
+
+    <label>نوع الرحلة:</label>
+    <select id="tripType">
+      <option value="ذهاب">ذهاب فقط</option>
+      <option value="ذهاب وعودة">ذهاب وعودة</option>
+    </select>
+
+    <div class="price-box">💳 سعر التزكرة : <span id="price">0</span> جنيه</div>
+
+    <button type="submit">احجز الآن</button>
+  </form>
+
+  <div id="ticketResult" class="ticket"></div>
+
+  <script>
+    // جدول الأسعار بين الولايات (بالجنيه السوداني)
+    const prices = {
+      "الخرطوم": { "بورتسودان": 15000, "القضارف": 10000, "كسلا": 12000, "الأبيض": 8000 },
+      "بورتسودان": { "الخرطوم": 15000, "كسلا": 5000 },
+      "القضارف": { "الخرطوم": 10000, "كسلا": 3000 },
+      "الأبيض": { "الخرطوم": 8000, "نيالا": 7000 },
+      "كسلا": { "القضارف": 3000, "الخرطوم": 12000 },
+      "نيالا": { "الأبيض": 7000 }
+    };
+
+    const fromSelect = document.getElementById("from");
+    const toSelect = document.getElementById("to");
+
+    // تعبئة القوائم تلقائيًا
+    const states = Object.keys(prices);
+    states.forEach(state => {
+      const option1 = document.createElement("option");
+      option1.value = state;
+      option1.textContent = state;
+      fromSelect.appendChild(option1);
+
+      const option2 = document.createElement("option");
+      option2.value = state;
+      option2.textContent = state;
+      toSelect.appendChild(option2);
+    });
+
+    // حساب السعر عند تغيير أي مدخل
+    document.getElementById("bookingForm").addEventListener("change", () => {
+      const from = fromSelect.value;
+      const to = toSelect.value;
+      const passengers = parseInt(document.getElementById("passengers").value) || 1;
+      const tripType = document.getElementById("tripType").value;
+
+      let basePrice = prices[from]?.[to] || prices[to]?.[from] || 0;
+      let total = basePrice * passengers;
+
+      if (tripType === "ذهاب وعودة") {
+        total *= 1.8; // زيادة بسيطة للرحلة المزدوجة
+      }
+
+      document.getElementById("price").textContent = total.toLocaleString();
+    });
+
+    // منع إرسال النموذج فعليًا
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const from = fromSelect.value;
+      const to = toSelect.value;
+      const passengers = document.getElementById("passengers").value;
+      const tripType = document.getElementById("tripType").value;
+      const price = document.getElementById("price").textContent;
+
+      document.getElementById("ticketResult").innerHTML = `
+        <h3>🎫 تفاصيل الحجز:</h3>
+        <p>من: ${from}</p>
+        <p>إلى: ${to}</p>
+        <p>عدد الركاب: ${passengers}</p>
+        <p>نوع الرحلة: ${tripType}</p>
+        <p>السعر الإجمالي: ${price} جنيه سوداني</p>
+      `;
+    });
+  </script>
+</body>
+</html>

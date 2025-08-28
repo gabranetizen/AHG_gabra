@@ -1,0 +1,120 @@
+/* إعدادات عامة */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #f2f2f2;
+  margin: 0;
+  padding: 0;
+  direction: rtl;
+  text-align: right;
+}
+
+/* رأس الصفحة */
+.header {
+  background-color:  rgba(255,165,0,0.8);
+  border: 3px black solid;
+  color: black;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* صندوق النموذج */
+.form-box {
+  background-color:  rgba(255,165,0,0.6);
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* تنسيق العناصر داخل النموذج */
+.form-box label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #333;
+}
+
+.form-box input,
+.form-box select {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+  border: 1.5px solid #cccccc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.3s ease;
+}
+
+.form-box input:focus,
+.form-box select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* ملاحظات إضافية */
+.y {
+  font-size: 14px;
+  color: #080000;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+/* السعر المتوقع */
+.price-box {
+  background-color: #f8f9fa;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #28a745;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* زر الإرسال */
+button[type="submit"] {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+/* بطاقة الحجز */
+.ticket {
+  max-width: 600px;
+  margin: 20px auto;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.ticket h3 {
+  margin-top: 0;
+  color: #007bff;
+}
+
+body {
+  background-image:url(https://i.pinimg.com/736x/80/2c/86/802c86d0e9a2d435beed0518fc22b4d5.jpg);
+  background-size: cover;                
+  background-position: center;            
+  background-repeat: no-repeat;          
+  background-attachment: fixed;          
+}
